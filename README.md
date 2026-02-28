@@ -1,0 +1,239 @@
+
+
+# 🌊 Rising Waters
+
+## ML-Based Flood Prediction System
+
+A production-ready Flask web application that uses Machine Learning to predict flood risk from environmental and meteorological data.
+
+---
+
+## 🚀 Project Overview
+
+**Rising Waters** predicts flood probability using climate-related features such as rainfall, temperature, humidity, and cloud cover.
+
+The system:
+
+* Takes environmental inputs
+* Applies a trained ML model
+* Returns flood risk (Yes/No)
+* Displays probability with visual indicators
+
+Built with scalability and deployment in mind.
+
+---
+
+## 🧠 Machine Learning Pipeline
+
+### 1️⃣ Data Generation
+
+* Synthetic dataset (2000 samples)
+* 5 environmental features
+
+### 2️⃣ Exploratory Data Analysis
+
+* Distribution plots
+* Correlation heatmap
+* Feature insights
+
+### 3️⃣ Data Preprocessing
+
+* IQR-based outlier removal
+* StandardScaler normalization
+* Train-test split
+
+### 4️⃣ Model Training & Comparison
+
+Models evaluated:
+
+* Decision Tree
+* Random Forest ⭐ (Typically Best Performing)
+* K-Nearest Neighbors
+* XGBoost
+
+### 5️⃣ Model Selection
+
+* Best model selected using **F1-score**
+* Saved using Joblib:
+
+  * `floods.save`
+  * `transform.save`
+
+---
+
+## 📊 Features Used for Prediction
+
+| Feature                     | Range    | Unit |
+| --------------------------- | -------- | ---- |
+| Annual Rainfall             | 0 – 5000 | mm   |
+| Seasonal Rainfall (Jun–Sep) | 0 – 3000 | mm   |
+| Average Temperature         | -10 – 60 | °C   |
+| Cloud Cover                 | 0 – 100  | %    |
+| Relative Humidity           | 0 – 100  | %    |
+
+---
+
+## 🗂️ Project Structure
+
+```
+RisingWaters/
+│
+├── app.py                  # Flask application
+├── train_model.py          # ML pipeline
+├── floods.save             # Saved model
+├── transform.save          # Saved scaler
+├── requirements.txt        # Dependencies
+├── Procfile                # Heroku deployment
+│
+├── templates/
+│   ├── home.html
+│   ├── predict.html
+│   ├── result.html
+│   └── about.html
+│
+└── static/
+    ├── css/styles.css
+    └── js/main.js
+```
+
+---
+
+## ⚡ Quick Start (Local Setup)
+
+### 1️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2️⃣ Train the Model
+
+```bash
+python train_model.py
+```
+
+This generates:
+
+* `floods.save`
+* `transform.save`
+
+### 3️⃣ Run the Application
+
+```bash
+python app.py
+```
+
+Open in browser:
+
+```
+http://localhost:5000
+```
+
+---
+
+## 🌐 Deployment Options
+
+### 🔹 Heroku
+
+```
+heroku create rising-waters-app
+git init
+git add .
+git commit -m "Initial commit"
+heroku git:remote -a rising-waters-app
+git push heroku main
+```
+
+### 🔹 AWS Elastic Beanstalk
+
+```
+eb init -p python-3.11 rising-waters
+eb create rising-waters-env
+eb deploy
+```
+
+### 🔹 Azure App Service
+
+```
+az webapp up --name rising-waters --resource-group myRG --runtime PYTHON:3.11
+```
+
+### 🔹 Docker
+
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+RUN python train_model.py
+EXPOSE 5000
+CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:5000"]
+```
+
+---
+
+## 🔧 Environment Variables
+
+| Variable    | Default                  | Description            |
+| ----------- | ------------------------ | ---------------------- |
+| SECRET_KEY  | risingwaters_secret_2024 | Flask session security |
+| PORT        | 5000                     | Application port       |
+| FLASK_DEBUG | True                     | Debug mode             |
+
+---
+
+## 🛠️ Tech Stack
+
+**Backend**
+
+* Python 3
+* Flask
+
+**Machine Learning**
+
+* Scikit-learn
+* XGBoost
+* Pandas
+* NumPy
+* Joblib
+
+**Visualization**
+
+* Matplotlib
+* Seaborn
+
+**Frontend**
+
+* HTML5
+* Custom CSS (Ocean Theme)
+* Vanilla JavaScript
+* Google Fonts (Sora, DM Mono)
+
+---
+
+## ✨ Key Highlights
+
+* End-to-end ML pipeline
+* Model comparison and selection
+* Clean responsive UI
+* Probability-based predictions
+* Production-ready deployment
+* Modular and scalable architecture
+
+---
+
+## 📌 Future Improvements
+
+* Real-world dataset integration
+* API endpoint for external systems
+* Model retraining automation
+* CI/CD pipeline
+* Cloud storage integration
+
+---
+
+## 📜 License
+
+This project is open-source and available under the MIT License.
+
+
